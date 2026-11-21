@@ -50,7 +50,6 @@ source = "git+https://github.com/LiGoldragon/datom-codec?rev=09a0526#09a0526949b
 dependencies = [
  "datom-codec-derive",
  "protos",
- "rkyv",
 ]
 
 [[package]]
@@ -68,31 +67,6 @@ name = "equivalent"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
-
-[[package]]
-name = "ethos-zero"
-version = "22.0.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=1976e45#1976e45fe1edfd5676cb33919dba1ec20c785a02"
-dependencies = [
- "datom-codec",
- "prettyplease",
- "proc-macro2",
- "protos",
- "quote",
- "rkyv",
- "syn 3.0.5",
-]
-
-[[package]]
-name = "flow-ethos"
-version = "0.54.3"
-source = "git+https://github.com/LiGoldragon/flow?rev=062ef9e1#062ef9e14abbf6552b257e9ce7e1c22f5bc00c27"
-dependencies = [
- "datom-codec",
- "ethos-zero",
- "protos",
- "rkyv",
-]
 
 [[package]]
 name = "futures-core"
@@ -120,10 +94,9 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "datom-codec",
- "flow-ethos",
  "protos",
  "rkyv",
 ]
@@ -188,16 +161,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
-name = "prettyplease"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
-dependencies = [
- "proc-macro2",
- "syn 3.0.5",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -210,9 +173,6 @@ dependencies = [
 name = "protos"
 version = "0.33.0"
 source = "git+https://github.com/LiGoldragon/protos?rev=c93b598#c93b598025984f8a73e70aa18b8e8a6fdfdfdfd8"
-dependencies = [
- "rkyv",
-]
 
 [[package]]
 name = "ptr_meta"

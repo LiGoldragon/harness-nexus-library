@@ -8,7 +8,11 @@ impl Transitionable for Observed {
                 self.state = State::Flowing(Flow::Rested);
                 self.background_work_vector.clear();
             }
-            Event::PromptSubmitted | Event::ToolUsed => {
+            Event::PromptSubmitted(prompt) => {
+                self.prompt_option = Some(prompt);
+                self.state = State::Flowing(Flow::Working);
+            }
+            Event::ToolUsed => {
                 self.state = State::Flowing(Flow::Working);
             }
             Event::PermissionAsked => self.state = State::Flowing(Flow::Blocked),
@@ -40,14 +44,15 @@ impl Transitionable for Observed {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{BackgroundWork, Description, Tokens, WorkId, WorkKind};
+    use crate::{BackgroundWork, Description, Prompt, PromptId, SessionId, Sha256, Tokens, WorkId, WorkKind};
 
     fn observed(state: State, background_work_vector: Vec<BackgroundWork>) -> Observed {
         Observed {
-            flow_id: flow::FlowId("15c0ce".to_string()),
+            session_id: SessionId("01a1fc39-854c-7721-8339-0495bf476131".to_string()),
             state,
             tokens: Tokens(0),
             background_work_vector,
+            prompt_option: None,
         }
     }
 
@@ -57,6 +62,20 @@ mod tests {
             work_kind: WorkKind::Shell,
             description: Description("sleep".to_string()),
         }
+    }
+
+    #[test]
+    fn submitting_a_prompt_changes_the_state_with_the_native_session_kept() {
+        let mut session = observed(State::Dry, Vec::new());
+        let session_id = session.session_id.clone();
+        let prompt = Prompt {
+            prompt_id: PromptId("prompt-1".to_string()),
+            sha256: Sha256("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855".to_string()),
+        };
+        session.after(Event::PromptSubmitted(prompt.clone()));
+        assert_eq!(session.prompt_option, Some(prompt));
+        assert_eq!(session.state, State::Flowing(Flow::Working));
+        assert_eq!(session.session_id, session_id);
     }
 
     #[test]

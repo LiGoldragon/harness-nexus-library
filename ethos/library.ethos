@@ -1,6 +1,9 @@
 Library
-[ flow:[ FlowId ] ]
+[]
 [ SessionId.String
+  PromptId.String
+  Sha256.String
+  Prompt.{ PromptId Sha256 }
   FilePath.String
   Tokens.Integer
   Response.String
@@ -13,7 +16,7 @@ Library
   EndReason.[ Exited Cleared Died ]
   Event.[ Started
           Resumed
-          PromptSubmitted
+          PromptSubmitted.Prompt
           ToolUsed
           PermissionAsked
           Responded.Response
@@ -28,9 +31,7 @@ Library
           Ended.EndReason ]
   State.[ Dry Flowing.Flow Ended ]
   Flow.[ Working Rested Waiting Blocked ]
-  Observed.{ FlowId State Tokens Vector<BackgroundWork> } ]
+  Observed.{ SessionId State Tokens Vector<BackgroundWork> Option<Prompt> } ]
 [ Observable.[ events.[ Vector<Event> ] ]
-  Transitionable.[ after!{ [ Event ] [] } ]
-  Identifiable.[ identify.[ FlowId ] ] ]
-[ Observed.[ Transitionable ]
-  SessionId.[ Identifiable ] ]
+  Transitionable.[ after!{ [ Event ] [] } ] ]
+[ Observed.[ Transitionable ] ]
