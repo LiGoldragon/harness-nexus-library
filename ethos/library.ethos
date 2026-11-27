@@ -17,7 +17,7 @@ Library
           ToolUsed
           PermissionAsked
           Responded.Response
-          InFlight.Vector<BackgroundWork>
+          InFlight.⟦ BackgroundWork ⟧
           WorkStarted.BackgroundWork
           WorkEnded.WorkId
           TurnEnded
@@ -28,8 +28,8 @@ Library
           Ended.EndReason ]
   State.[ Dry Flowing.Flow Ended ]
   Flow.[ Working Rested Waiting Blocked ]
-  Observed.{ FlowId State Tokens Vector<BackgroundWork> } ]
-[ Observable.[ events.[ Vector<Event> ] ]
+  Observed.{ FlowId State Tokens ⟦ BackgroundWork ⟧ } ]
+[ Observable.[ events.[ ⟦ Event ⟧ ] ]
   Transitionable.[ after!{ [ Event ] [] } ]
   Identifiable.[ identify.[ FlowId ] ] ]
 [ Observed.[ Transitionable ]
