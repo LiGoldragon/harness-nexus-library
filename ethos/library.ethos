@@ -1,5 +1,5 @@
 Library
-[ flow:[ FlowId ] ]
+[ :flow:[ FlowId ] ]
 [ SessionId.String
   FilePath.String
   Tokens.Integer
