@@ -13,14 +13,53 @@ extern crate alloc;
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SessionId(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SessionId {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Launch {
+    Begin(SessionId),
+    Resume(SessionId),
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct FilePath(pub alloc::string::String);
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
+pub struct Transcripts(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Transcripts {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Offset(pub i64);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -34,25 +73,17 @@ pub struct Tokens(pub i64);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Response(pub alloc::string::String);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct WorkId(pub alloc::string::String);
+#[cfg(feature = "datom")]
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum WorkKind {
-    Shell,
-    Subagent,
-    Monitor,
-    Workflow,
+impl datom_codec::Keying for WorkId {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -60,89 +91,17 @@ pub enum WorkKind {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Description(pub alloc::string::String);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct BackgroundWork {
-    pub work_id: WorkId,
-    pub work_kind: WorkKind,
-    pub description: Description,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum Trigger {
-    Manual,
-    Automatic,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Compaction {
-    pub trigger: Trigger,
-    pub tokens_option: core::option::Option<Tokens>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Failure(pub alloc::string::String);
+#[cfg(feature = "datom")]
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum EndReason {
-    Exited,
-    Cleared,
-    Died,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum Event {
-    Started,
-    Resumed,
-    PromptSubmitted,
-    ToolUsed,
-    PermissionAsked,
-    Responded(Response),
-    InFlight(alloc::vec::Vec<BackgroundWork>),
-    WorkStarted(BackgroundWork),
-    WorkEnded(WorkId),
-    TurnEnded,
-    Interrupted,
-    Failed(Failure),
-    ContextSize(Tokens),
-    Compacted(Compaction),
-    Ended(EndReason),
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum State {
-    Dry,
-    Flowing(Flow),
-    Ended,
+impl datom_codec::Keying for Failure {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -162,31 +121,30 @@ pub enum Flow {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Observed {
-    pub flow_id: flow::FlowId,
-    pub state: State,
-    pub tokens: Tokens,
-    pub background_work_vector: alloc::vec::Vec<BackgroundWork>,
+pub enum State {
+    Dry,
+    Flowing(Flow),
+    Ended,
 }
 #[rustfmt::skip]
-pub trait Observable {
-    fn events(&self) -> alloc::vec::Vec<Event>;
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Event {
+    PromptSubmitted,
+    ToolUsed,
+    PermissionAsked,
+    WorkStarted(WorkId),
+    WorkEnded(WorkId),
+    TurnEnded,
+    Interrupted,
+    Failed(Failure),
+    ContextSize(Tokens),
 }
 #[rustfmt::skip]
-pub trait Transitionable {
-    fn after(&mut self, input: Event);
-}
-#[rustfmt::skip]
-pub trait Identifiable {
-    fn identify(&self) -> flow::FlowId;
-}
-#[rustfmt::skip]
-const _: () = {
-    fn assert_observed_transitionable<T: Transitionable>() {}
-    let _ = assert_observed_transitionable::<Observed>;
-};
-#[rustfmt::skip]
-const _: () = {
-    fn assert_sessionid_identifiable<T: Identifiable>() {}
-    let _ = assert_sessionid_identifiable::<SessionId>;
-};
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(1861066941032211751i64),
+    &[],
+);
