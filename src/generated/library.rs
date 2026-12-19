@@ -144,7 +144,80 @@ pub enum Event {
     ContextSize(Tokens),
 }
 #[rustfmt::skip]
-pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(1861066941032211751i64),
-    &[],
-);
+impl ::signal::Contracted for SessionId {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5887509377180484350i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Launch {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3407737986914706633i64),
+        &[
+            <SessionId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SessionId as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Transcripts {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-7408273281265033904i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Offset {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(119909669246850455i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Tokens {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-7904670576770972072i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for WorkId {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2903038160994649483i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Failure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-6439526318447311019i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Flow {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3875243687891424525i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for State {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1474865472875336356i64),
+        &[<Flow as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Event {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4997891011744991592i64),
+        &[
+            <WorkId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <WorkId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Failure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Tokens as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}

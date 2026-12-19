@@ -94,7 +94,7 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library"
-version = "1.0.2"
+version = "1.1.0"
 dependencies = [
  "datom-codec",
  "protos",
@@ -260,8 +260,8 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "signal"
-version = "16.0.0"
-source = "git+https://github.com/LiGoldragon/signal?rev=f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f#f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f"
+version = "18.0.0"
+source = "git+https://github.com/LiGoldragon/signal?rev=1ba7c856c48da8bea78868ddb0026eea5d091a16#1ba7c856c48da8bea78868ddb0026eea5d091a16"
 dependencies = [
  "datom-codec",
  "futures-core",
