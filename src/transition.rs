@@ -1,12 +1,12 @@
 //! A session's state, moved by each event its transcript tells, as vision
-//! harness-nexus 1.2.0 draws it. The work a session has in flight is kept by
+//! harness-nexus 1.3.0 draws it. The work a session has in flight is kept by
 //! its Nexus beside the state, and given here to be moved with it.
 
 use crate::{Event, Flow, State, WorkId};
 
 impl State {
     /// The state after one event, as the diagram of vision harness-nexus
-    /// 1.2.0 draws it: a state the diagram gives no edge for that event stays
+    /// 1.3.0 draws it: a state the diagram gives no edge for that event stays
     /// as it is, and Ended takes in every event. The work in flight moves
     /// with the events that start and end it, while the session is not
     /// Ended. A context size moves no state: its tokens are the Nexus's.
@@ -24,7 +24,7 @@ impl State {
                 State::Flowing(Flow::Working)
             }
             (
-                State::Flowing(Flow::Working),
+                State::Flowing(Flow::Working | Flow::Blocked),
                 Event::TurnEnded | Event::Interrupted | Event::Failed(_),
             ) => State::Flowing(if in_flight.is_empty() {
                 Flow::Rested

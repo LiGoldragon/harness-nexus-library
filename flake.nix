@@ -1,5 +1,5 @@
 {
-  description = "Harness library 1.0.1: what the Harness Nexuses and the Capsule share, from vision harness-nexus 1.2.0.";
+  description = "Harness library 1.0.2: what the Harness Nexuses and the Capsule share, from vision harness-nexus 1.3.0.";
   inputs.base.url = "github:LiGoldragon/build-base";
   inputs.ethos.url = "github:LiGoldragon/ethos-zero/ab7a180db70193a0e6cd0a6e4467b49aab977e74";
   outputs = { self, base, ethos }: base.lib.workspaceOutputs {

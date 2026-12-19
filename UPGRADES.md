@@ -1,5 +1,17 @@
 # Upgrades
 
+## 1.0.2 — Blocked ends a turn as Working does
+
+`State::after` follows the state diagram of vision harness-nexus 1.3.0. A turn
+that ends while Blocked ends as one that ends while Working: TurnEnded,
+Interrupted and Failed move Blocked to Rested with nothing in flight, and to
+Waiting with work in flight. Interrupted while Waiting leaves it Waiting: no
+turn runs and its work is still in flight. Every other edge is as in 1.0.1.
+
+The Ethos (`ethos/library.ethos`) and the generated code are unchanged, so
+nothing on the wire moves. The Matrix format stays, so there is no upgrade of
+an old file on open: the greeting before and after is the same.
+
 ## 1.0.1 — the transitions follow the diagram strictly
 
 `State::after` follows the state diagram of vision harness-nexus 1.2.0 and no
