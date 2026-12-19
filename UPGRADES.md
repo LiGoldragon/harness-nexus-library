@@ -5,7 +5,7 @@
 The library is regenerated at ethos-zero 52.0.1 (`ffd49c2`, branch
 `notion-emission-digest`) and pinned to signal 18.0.0 (`1ba7c85`, branch
 `notion-emission-digest`). The targets of the same repin are nexus 0.18.0
-(`b066d9d`) and translator 0.14.1 (`e4daca9`); the library depends on neither.
+(`b066d9d`) and the translator; the library depends on neither.
 `protos` (`e1d7e96`) and `datom-codec` (`f95ddde`) stay: they are the revisions
 signal 18.0.0 pins. Minor, because the generated types' digests move.
 
