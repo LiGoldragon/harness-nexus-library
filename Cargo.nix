@@ -1394,13 +1394,13 @@ rec {
       };
       "signal-curriculum-nexus" = rec {
         crateName = "signal-curriculum-nexus";
-        version = "0.21.0";
+        version = "0.22.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-curriculum-nexus";
-          rev = "fa7417b3ff30459dea58c8e43358259d1d0292c0";
-          sha256 = "1x7hj4blwwgr53i2q20di5zjbf38wvppjcfnp5gjn4xwpxkka2cz";
+          rev = "12e7cd0e5730884ee99b182d15523493258e6a6c";
+          sha256 = "13lfqz259vy6khi7rxy8b4ypzd2b1n5vpxzy77qg2jzk92vng6l7";
         };
         libName = "signal_curriculum_nexus";
         dependencies = [
@@ -1446,13 +1446,13 @@ rec {
       };
       "signal-flow" = rec {
         crateName = "signal-flow";
-        version = "1.3.0";
+        version = "1.5.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/flow";
-          rev = "cc29e6e589af894f566698e80c062272e72f951c";
-          sha256 = "00dm99aznk773jh9n6vf9fvln0ayd46vzi0bdnasjmjhcrmlwsl3";
+          rev = "9388bee0b4abdd8c7c065c05c3115295071ff6a5";
+          sha256 = "0vvs3fcddvkglk9896x8w6fqsfffgzaazj9pwn4iq94q6d7dlsrz";
         };
         libName = "signal_flow";
         dependencies = [

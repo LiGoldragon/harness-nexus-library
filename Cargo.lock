@@ -408,8 +408,8 @@ dependencies = [
 
 [[package]]
 name = "signal-curriculum-nexus"
-version = "0.21.0"
-source = "git+https://github.com/LiGoldragon/signal-curriculum-nexus?rev=fa7417b3ff30459dea58c8e43358259d1d0292c0#fa7417b3ff30459dea58c8e43358259d1d0292c0"
+version = "0.22.0"
+source = "git+https://github.com/LiGoldragon/signal-curriculum-nexus?rev=12e7cd0e5730884ee99b182d15523493258e6a6c#12e7cd0e5730884ee99b182d15523493258e6a6c"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -421,8 +421,8 @@ dependencies = [
 
 [[package]]
 name = "signal-flow"
-version = "1.3.0"
-source = "git+https://github.com/LiGoldragon/flow?rev=cc29e6e589af894f566698e80c062272e72f951c#cc29e6e589af894f566698e80c062272e72f951c"
+version = "1.5.0"
+source = "git+https://github.com/LiGoldragon/flow?rev=9388bee0b4abdd8c7c065c05c3115295071ff6a5#9388bee0b4abdd8c7c065c05c3115295071ff6a5"
 dependencies = [
  "datom-codec",
  "nexus",

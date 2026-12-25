@@ -15,7 +15,7 @@ default = []
 datom = ["dep:datom-codec", "dep:protos", "flow/datom"]
 
 [dependencies]
-flow = { package = "signal-flow", git = "https://github.com/LiGoldragon/flow", rev = "cc29e6e589af894f566698e80c062272e72f951c", default-features = false }
+flow = { package = "signal-flow", git = "https://github.com/LiGoldragon/flow", rev = "9388bee0b4abdd8c7c065c05c3115295071ff6a5", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
