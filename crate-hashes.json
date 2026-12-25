@@ -1,7 +1,12 @@
 {
-  "git+https://github.com/LiGoldragon/datom-codec?rev=740e59ca7f30ab6faa675537d896fb9a38f46d1c#0.40.0": "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga",
-  "git+https://github.com/LiGoldragon/datom-codec?rev=740e59ca7f30ab6faa675537d896fb9a38f46d1c#datom-codec-derive@0.35.0": "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga",
-  "git+https://github.com/LiGoldragon/ethos-zero?rev=e6081fccf52a60b8facd8f66b79f733f5e093689#36.0.0": "1y2d0jm5gmblnh9k1r2bpbz2fkjimd47vyk781npwv2gzrd9yd60",
-  "git+https://github.com/LiGoldragon/flow?rev=58d9a7aef57b064bfa62de4a36730e0ea57de3dd#flow-ethos@0.62.0": "1mxi0a8i7qnr2zkzmxhih33fz0225gihndy7n2dnhyrmggyd9w9v",
-  "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#0.37.0": "0cdzr3dnm2d98scy3ycqqaschagxfh50gdzjn7yb6wvm4nldg2y0"
+  "git+https://github.com/LiGoldragon/datom-codec?rev=af2c61709a13ed0d6b1b708ad7ac230918fb415b#0.43.0": "1rr9d2351f8rzmyr93xqygdvx6zy4p6wp50zv389bchw76mrb3bq",
+  "git+https://github.com/LiGoldragon/datom-codec?rev=af2c61709a13ed0d6b1b708ad7ac230918fb415b#datom-codec-derive@0.36.0": "1rr9d2351f8rzmyr93xqygdvx6zy4p6wp50zv389bchw76mrb3bq",
+  "git+https://github.com/LiGoldragon/ethos-zero?rev=75fa8a10689914efbead641e12c85e787e719a79#54.0.0": "0cb64m03zm87hr1gnkhpdrhsssv0pi4xgdvk6mymf60bncvvmi8n",
+  "git+https://github.com/LiGoldragon/flow?rev=cc29e6e589af894f566698e80c062272e72f951c#signal-flow@1.3.0": "00dm99aznk773jh9n6vf9fvln0ayd46vzi0bdnasjmjhcrmlwsl3",
+  "git+https://github.com/LiGoldragon/nexus?rev=ee666a19cf9897391101625e2974cb51cc4938f5#0.21.0": "1nihvwna006v0n5camrz6pfw21lqhjmjn53hxg9k9kbsybdr7v89",
+  "git+https://github.com/LiGoldragon/nexus?rev=ee666a19cf9897391101625e2974cb51cc4938f5#nexus-exchange@0.15.0": "1nihvwna006v0n5camrz6pfw21lqhjmjn53hxg9k9kbsybdr7v89",
+  "git+https://github.com/LiGoldragon/protos?rev=ad0264ba8929758e43fd0be1cf2d79a893326d4a#0.38.0": "1m3yb9v9s8czcds7z2l2ya9rbb6y3s8wc5afchy438g8g3rc37vw",
+  "git+https://github.com/LiGoldragon/signal-curriculum-nexus?rev=fa7417b3ff30459dea58c8e43358259d1d0292c0#0.21.0": "1x7hj4blwwgr53i2q20di5zjbf38wvppjcfnp5gjn4xwpxkka2cz",
+  "git+https://github.com/LiGoldragon/signal?rev=96e32521f36ea84992d21f12369a21605502f339#20.0.0": "0ri3b87qdwk9jy637i58dbka4dprkshphsa3p0byh3r6ywa4rb69",
+  "git+https://github.com/LiGoldragon/translator?rev=a14353a7a592263e852d9ad4f0af588da82e9b62#0.16.0": "0b1x74859y4w682pxgyjlxc6wijv43x8nzaya91f08xb6a3vc902"
 }

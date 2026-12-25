@@ -1,7 +1,7 @@
 {
   description = "Shared Harness Nexus events and state transitions.";
   inputs.base.url = "github:LiGoldragon/build-base";
-  inputs.ethos.url = "github:LiGoldragon/ethos-zero";
+  inputs.ethos.url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
   outputs = { self, base, ethos }: base.lib.workspaceOutputs {
     cargoNix = ./Cargo.nix;
     extraChecks = { pkgs, toolchain, ... }: {

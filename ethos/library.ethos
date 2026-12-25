@@ -16,17 +16,17 @@ Library
           PromptSubmitted
           ToolUsed
           PermissionAsked
-          Responded.Response
+          Response
           InFlight.⟦ BackgroundWork ⟧
           WorkStarted.BackgroundWork
           WorkEnded.WorkId
           TurnEnded
           Interrupted
-          Failed.Failure
-          ContextSize.Tokens
-          Compacted.Compaction
-          Ended.EndReason ]
-  State.[ Dry Flowing.Flow Ended ]
+          Failure
+          Tokens
+          Compaction
+          EndReason ]
+  State.[ Dry Flow Ended ]
   Flow.[ Working Rested Waiting Blocked ]
   Observed.{ FlowId State Tokens ⟦ BackgroundWork ⟧ } ]
 [ Observable.[ events.[ ⟦ Event ⟧ ] ]
