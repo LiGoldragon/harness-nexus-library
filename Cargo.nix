@@ -1399,8 +1399,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-curriculum-nexus";
-          rev = "12e7cd0e5730884ee99b182d15523493258e6a6c";
-          sha256 = "13lfqz259vy6khi7rxy8b4ypzd2b1n5vpxzy77qg2jzk92vng6l7";
+          rev = "9b08fb6c0f2539988a5cd83507d1cbc8a1c5d506";
+          sha256 = "1lqk7gqkgmxxb73xv9yx00g49sl0n2yn3xxy61lk5ysrs0brh8vy";
         };
         libName = "signal_curriculum_nexus";
         dependencies = [
@@ -1431,6 +1431,11 @@ rec {
             name = "signal";
             packageId = "signal";
           }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract";
+            usesDefaultFeatures = false;
+          }
         ];
         buildDependencies = [
           {
@@ -1439,8 +1444,8 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" ];
-          "translating" = [ "dep:translator-contract" "dep:shared-translator" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" "nexus/datom" "translator-contract/datom" ];
+          "translating" = [ "dep:shared-translator" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
       };
@@ -1451,8 +1456,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/flow";
-          rev = "9388bee0b4abdd8c7c065c05c3115295071ff6a5";
-          sha256 = "0vvs3fcddvkglk9896x8w6fqsfffgzaazj9pwn4iq94q6d7dlsrz";
+          rev = "48944f961f1b86a431124c78fe308f2459540f24";
+          sha256 = "0v2c7fqnhc23w10by7wb0dsd8q09hhkbikwpi8s6jr82h5m35ww8";
         };
         libName = "signal_flow";
         dependencies = [
@@ -1760,6 +1765,51 @@ rec {
           "unix" = [ "dep:libc" "dep:nix" ];
         };
         resolvedDefaultFeatures = [ "unix" ];
+      };
+      "translator-contract" = rec {
+        crateName = "translator-contract";
+        version = "0.9.0";
+        edition = "2024";
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/translator";
+          rev = "b12f2e732ad79e92bcd8b08c7f794869d2b6557d";
+          sha256 = "108nmih9z1vly7n11mqnqz907a28084zayxypgpzncc463gp0b8b";
+        };
+        libName = "translator_contract";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            optional = true;
+          }
+          {
+            name = "nexus";
+            packageId = "nexus";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            optional = true;
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "signal";
+            packageId = "signal";
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "datom" = [ "dep:datom-codec" "dep:protos" ];
+          "process" = [ "dep:nix" "dep:rustix" ];
+        };
+        resolvedDefaultFeatures = [ "datom" ];
       };
       "unicode-ident" = rec {
         crateName = "unicode-ident";
