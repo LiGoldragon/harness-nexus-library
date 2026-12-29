@@ -1,8 +1,8 @@
 {
   description = "Shared Harness Nexus events and state transitions.";
   inputs.base.url = "github:LiGoldragon/build-base";
-  inputs.ethos.url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
-  outputs = { self, base, ethos }: base.lib.workspaceOutputs {
+  inputs.logos.url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
+  outputs = { self, base, logos }: base.lib.workspaceOutputs {
     cargoNix = ./Cargo.nix;
     extraChecks = { pkgs, toolchain, ... }: {
       fmt = pkgs.runCommand "harness-nexus-library-fmt" { nativeBuildInputs = [ toolchain ]; } ''
@@ -10,12 +10,12 @@
         touch "$out"
       '';
       generated = pkgs.runCommand "harness-nexus-library-generated" {
-        nativeBuildInputs = [ ethos.packages.${pkgs.stdenv.hostPlatform.system}.ethos-zero ];
+        nativeBuildInputs = [ logos.packages.${pkgs.stdenv.hostPlatform.system}.logos-zero ];
       } ''
         mkdir -p "$PWD/configuration/nexus"
-        echo '{ 4096 4096 4096 }' > "$PWD/configuration/nexus/ethos-zero.datom"
+        echo '{ 4096 4096 4096 }' > "$PWD/configuration/nexus/logos-zero.datom"
         export XDG_CONFIG_HOME="$PWD/configuration"
-        ethos-zero "Generate.{ [ ${./ethos}/library.ethos ] $PWD/generated }"
+        logos-zero "Generate.{ [ ${./logos}/library.logos ] $PWD/generated }"
         diff -u ${./src/generated/library.rs} generated/library.rs
         touch "$out"
       '';

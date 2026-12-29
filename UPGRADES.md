@@ -1,5 +1,10 @@
 # Harness Nexus library upgrades
 
+## 1.3.1 — Logos
+
+The library declaration and its generation check move to Logos Zero 55.0.0.
+The generated Rust and the composed Harness digest are unchanged from 1.3.0.
+
 ## 1.3.0 — Flow 1.10.5
 
 The library takes `FlowId` and its Datom support from the ordinary
